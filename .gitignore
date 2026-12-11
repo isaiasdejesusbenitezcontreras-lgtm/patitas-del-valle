@@ -13,3 +13,30 @@ __pycache__/
 
 # Reportes temporales generados por pytest
 resultados.xml
+
+# Entorno virtual
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+
+# Secretos y datos locales (NUNCA se suben a GitHub)
+.env
+db.sqlite3
+media/
+
+# Archivos que se generan al desplegar
+staticfiles/
+
+# Editor y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Informes locales
+revision_despliegue.csv
+resultados.xml
