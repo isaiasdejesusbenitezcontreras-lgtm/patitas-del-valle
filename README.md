@@ -4,6 +4,8 @@ Aplicación web desarrollada en **Django 5.2** y **Bootstrap 5.3.3** para una ti
 
 ## Cómo instalarlo
 
+crear entorno virtual py -3.13 -m venv ev_entorno o python3.13 -m venv ev_entorno
+ev_entrono\Script\Activate
 Con tu entorno virtual (`ev_entorno`) activado en PowerShell dentro de `C:\proyecto_patitas`:
 
 ```powershell
