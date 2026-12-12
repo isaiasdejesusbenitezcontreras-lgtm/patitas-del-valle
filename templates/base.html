@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#173f35">
   <meta name="description" content="Patitas del Valle: tienda y agenda de servicios para mascotas en Cali.">
   <title>{% block titulo %}Inicio{% endblock %} | Patitas del Valle · Cali</title>
+  <link rel="icon" type="image/png" href="{% static 'img/Logo.png' %}">
   <link id="bs-css" rel="stylesheet">
   <link href="{% static 'css/patitas.css' %}" rel="stylesheet">
   <script>
@@ -19,7 +20,7 @@
   <nav class="navbar navbar-expand-lg navbar-dark barra-patitas sticky-top">
     <div class="container">
       <a class="navbar-brand marca text-nowrap" href="{% url 'inicio' %}">
-        <img src="{% static 'img/logo.png' %}" alt="Patitas del Valle" class="logo-patitas">
+        <img src="{% static 'img/Logo.png' %}" alt="Patitas del Valle" class="logo-patitas">
         <span>Patitas <b>del Valle</b><small>CALI · COLOMBIA</small></span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu"
@@ -84,7 +85,7 @@
       <div class="row g-4 align-items-start">
         <div class="col-lg-5">
           <a class="marca marca-footer" href="{% url 'inicio' %}">
-            <img src="{% static 'img/logo.png' %}" alt="Patitas del Valle" class="logo-patitas">
+            <img src="{% static 'img/Logo.png' %}" alt="Patitas del Valle" class="logo-patitas">
             <span>Patitas <b>del Valle</b><small>CALI · COLOMBIA</small></span>
           </a>
           <p class="footer-descripcion mt-3">Bienestar, cuidado y felicidad para quienes hacen parte de nuestra familia.</p>
