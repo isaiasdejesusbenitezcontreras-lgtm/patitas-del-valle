@@ -91,32 +91,32 @@ def registro(request):
         errores = validar_registro(datos, password, password2)
 
         if not errores:
+            correo_limpio = datos["email"].strip().lower()
+
+            with transaction.atomic():
+                usuario = User.objects.create_user(
+                    username=datos["username"],
+                    email=correo_limpio,
+                    password=password,
+                    first_name=datos["first_name"],
+                    last_name=datos["last_name"],
+                    is_active=False,
+                )
+                Perfil.objects.create(
+                    usuario=usuario,
+                    telefono=datos["telefono"],
+                    direccion=datos["direccion"],
+                    barrio=datos["barrio"],
+                )
+                cliente, _ = crear_roles()
+                usuario.groups.add(cliente)
+
+            uid = urlsafe_base64_encode(force_bytes(usuario.pk))
+            token = default_token_generator.make_token(usuario)
+            ruta = reverse("activar_cuenta", kwargs={"uidb64": uid, "token": token})
+            enlace_activacion = request.build_absolute_uri(ruta)
+
             try:
-                with transaction.atomic():
-                    correo_limpio = datos["email"].strip().lower()
-                    usuario = User.objects.create_user(
-                        username=datos["username"],
-                        email=correo_limpio,
-                        password=password,
-                        first_name=datos["first_name"],
-                        last_name=datos["last_name"],
-                        is_active=False,  # Queda inactivo hasta que confirme su correo
-                    )
-                    Perfil.objects.create(
-                        usuario=usuario,
-                        telefono=datos["telefono"],
-                        direccion=datos["direccion"],
-                        barrio=datos["barrio"],
-                    )
-                    cliente, _ = crear_roles()
-                    usuario.groups.add(cliente)
-
-                    # Generar enlace de activación
-                    uid = urlsafe_base64_encode(force_bytes(usuario.pk))
-                    token = default_token_generator.make_token(usuario)
-                    ruta = reverse("activar_cuenta", kwargs={"uidb64": uid, "token": token})
-                    enlace_activacion = request.build_absolute_uri(ruta)
-
                 send_mail(
                     subject="Confirma tu correo — Patitas del Valle",
                     message=(
@@ -130,18 +130,19 @@ def registro(request):
                     recipient_list=[correo_limpio],
                     fail_silently=False,
                 )
-
                 messages.success(
                     request,
                     "Te enviamos un enlace de confirmación a tu correo electrónico. Ábrelo para activar tu cuenta.",
                 )
-                return redirect("login")
+            except Exception:
+                messages.warning(
+                    request,
+                    "Tu cuenta fue creada, pero hubo un inconveniente temporal al enviar el correo de confirmación. Intenta más tarde o solicita un nuevo envío.",
+                )
 
-            except Exception as e:
-                errores.append(f"Error al completar el registro: {type(e).__name__}: {e}")
+            return redirect("login")
 
     return render(request, "app_usuarios/registro.html", {"errores": errores, "datos": datos})
-
 
 def activar_cuenta(request, uidb64, token):
     try:
