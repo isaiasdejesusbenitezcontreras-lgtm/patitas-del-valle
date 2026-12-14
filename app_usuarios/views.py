@@ -15,6 +15,7 @@ from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db import transaction
+from .email_utils import enviar_correo_activacion
 
 from .models import Mascota, Perfil
 from .permisos import crear_roles
@@ -116,33 +117,34 @@ def registro(request):
             ruta = reverse("activar_cuenta", kwargs={"uidb64": uid, "token": token})
             enlace_activacion = request.build_absolute_uri(ruta)
 
+            cuerpo_correo = (
+                f"Hola {usuario.first_name},\n\n"
+                "Gracias por registrarte en Patitas del Valle. "
+                "Para activar tu cuenta y confirmar que este es tu correo, haz clic en el siguiente enlace:\n\n"
+                f"{enlace_activacion}\n\n"
+                "Si no creaste esta cuenta, puedes ignorar este mensaje."
+            )
+
             try:
-                send_mail(
-                    subject="Confirma tu correo — Patitas del Valle",
-                    message=(
-                        f"Hola {usuario.first_name},\n\n"
-                        "Gracias por registrarte en Patitas del Valle. "
-                        "Para activar tu cuenta y confirmar que este es tu correo, haz clic en el siguiente enlace:\n\n"
-                        f"{enlace_activacion}\n\n"
-                        "Si no creaste esta cuenta, puedes ignorar este mensaje."
-                    ),
-                    from_email=settings.DEFAULT_FROM_EMAIL,
-                    recipient_list=[correo_limpio],
-                    fail_silently=False,
+                enviar_correo_activacion(
+                    destinatario=correo_limpio,
+                    asunto="Confirma tu correo — Patitas del Valle",
+                    mensaje_texto=cuerpo_correo,
                 )
                 messages.success(
                     request,
                     "Te enviamos un enlace de confirmación a tu correo electrónico. Ábrelo para activar tu cuenta.",
                 )
-            except Exception:
+            except Exception as e:
                 messages.warning(
                     request,
-                    "Tu cuenta fue creada, pero hubo un inconveniente temporal al enviar el correo de confirmación. Intenta más tarde o solicita un nuevo envío.",
+                    f"Tu cuenta fue creada, pero no se pudo enviar el correo de confirmación ({e}).",
                 )
 
             return redirect("login")
 
     return render(request, "app_usuarios/registro.html", {"errores": errores, "datos": datos})
+
 
 def activar_cuenta(request, uidb64, token):
     try:
