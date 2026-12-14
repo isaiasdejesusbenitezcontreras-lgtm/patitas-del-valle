@@ -25,7 +25,6 @@ class ProductoAdmin(admin.ModelAdmin):
             return format_html('<span style="color: #b45309; font-weight: bold;">¡Bajo stock! ({})</span>', obj.stock)
         return "Suficiente"
 
-
 class ServicioAdmin(admin.ModelAdmin):
     list_display = ("nombre", "tipo", "precio", "duracion_minutos", "activo")
     list_filter = ("tipo", "activo")
