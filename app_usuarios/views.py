@@ -14,6 +14,7 @@ from django.urls import reverse
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from django.shortcuts import render, redirect, get_object_or_404
+from django.db import transaction
 
 from .models import Mascota, Perfil
 from .permisos import crear_roles
@@ -90,49 +91,54 @@ def registro(request):
         errores = validar_registro(datos, password, password2)
 
         if not errores:
-            correo_limpio = datos["email"].strip().lower()
-            usuario = User.objects.create_user(
-                username=datos["username"],
-                email=correo_limpio,
-                password=password,
-                first_name=datos["first_name"],
-                last_name=datos["last_name"],
-                is_active=False,  # Queda inactivo hasta que confirme su correo
-            )
-            Perfil.objects.create(
-                usuario=usuario,
-                telefono=datos["telefono"],
-                direccion=datos["direccion"],
-                barrio=datos["barrio"],
-            )
-            cliente, _ = crear_roles()
-            usuario.groups.add(cliente)
+            try:
+                with transaction.atomic():
+                    correo_limpio = datos["email"].strip().lower()
+                    usuario = User.objects.create_user(
+                        username=datos["username"],
+                        email=correo_limpio,
+                        password=password,
+                        first_name=datos["first_name"],
+                        last_name=datos["last_name"],
+                        is_active=False,  # Queda inactivo hasta que confirme su correo
+                    )
+                    Perfil.objects.create(
+                        usuario=usuario,
+                        telefono=datos["telefono"],
+                        direccion=datos["direccion"],
+                        barrio=datos["barrio"],
+                    )
+                    cliente, _ = crear_roles()
+                    usuario.groups.add(cliente)
 
-            # Generar enlace de activación
-            uid = urlsafe_base64_encode(force_bytes(usuario.pk))
-            token = default_token_generator.make_token(usuario)
-            ruta = reverse("activar_cuenta", kwargs={"uidb64": uid, "token": token})
-            enlace_activacion = request.build_absolute_uri(ruta)
+                    # Generar enlace de activación
+                    uid = urlsafe_base64_encode(force_bytes(usuario.pk))
+                    token = default_token_generator.make_token(usuario)
+                    ruta = reverse("activar_cuenta", kwargs={"uidb64": uid, "token": token})
+                    enlace_activacion = request.build_absolute_uri(ruta)
 
-            send_mail(
-                subject="Confirma tu correo — Patitas del Valle",
-                message=(
-                    f"Hola {usuario.first_name},\n\n"
-                    "Gracias por registrarte en Patitas del Valle. "
-                    "Para activar tu cuenta y confirmar que este es tu correo, haz clic en el siguiente enlace:\n\n"
-                    f"{enlace_activacion}\n\n"
-                    "Si no creaste esta cuenta, puedes ignorar este mensaje."
-                ),
-                from_email=settings.DEFAULT_FROM_EMAIL,
-                recipient_list=[correo_limpio],
-                fail_silently=False,
-            )
+                send_mail(
+                    subject="Confirma tu correo — Patitas del Valle",
+                    message=(
+                        f"Hola {usuario.first_name},\n\n"
+                        "Gracias por registrarte en Patitas del Valle. "
+                        "Para activar tu cuenta y confirmar que este es tu correo, haz clic en el siguiente enlace:\n\n"
+                        f"{enlace_activacion}\n\n"
+                        "Si no creaste esta cuenta, puedes ignorar este mensaje."
+                    ),
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[correo_limpio],
+                    fail_silently=False,
+                )
 
-            messages.success(
-                request,
-                "Te enviamos un enlace de confirmación a tu correo electrónico. Ábrelo para activar tu cuenta.",
-            )
-            return redirect("login")
+                messages.success(
+                    request,
+                    "Te enviamos un enlace de confirmación a tu correo electrónico. Ábrelo para activar tu cuenta.",
+                )
+                return redirect("login")
+
+            except Exception as e:
+                errores.append(f"Error al completar el registro: {type(e).__name__}: {e}")
 
     return render(request, "app_usuarios/registro.html", {"errores": errores, "datos": datos})
 
