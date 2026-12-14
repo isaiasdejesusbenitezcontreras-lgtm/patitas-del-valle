@@ -13,6 +13,7 @@ from django.core.mail import send_mail
 from django.urls import reverse
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
+from django.shortcuts import render, redirect, get_object_or_404
 
 from .models import Mascota, Perfil
 from .permisos import crear_roles
@@ -224,5 +225,51 @@ def nueva_mascota(request):
         request,
         "app_usuarios/mascota_form.html",
         {"errores": errores, "datos": datos, "especies": Mascota.ESPECIES},
+    )
+
+@login_required
+def editar_mascota(request, mascota_id):
+    mascota = get_object_or_404(Mascota, pk=mascota_id, propietario=request.user)
+    errores = []
+    datos = {
+        "nombre": mascota.nombre,
+        "especie": mascota.especie,
+        "raza": mascota.raza,
+        "edad_anios": str(mascota.edad_anios),
+    }
+
+    if request.method == "POST":
+        datos = {
+            campo: request.POST.get(campo, "").strip()
+            for campo in ("nombre", "especie", "raza", "edad_anios")
+        }
+        especies_validas = [codigo for codigo, _ in Mascota.ESPECIES]
+
+        if not datos["nombre"]:
+            errores.append("El nombre de la mascota es obligatorio.")
+        if datos["especie"] not in especies_validas:
+            errores.append("Seleccione una especie válida.")
+        if not datos["edad_anios"].isdigit() or int(datos["edad_anios"]) > 40:
+            errores.append("La edad debe ser un número entero entre 0 y 40.")
+
+        if not errores:
+            mascota.nombre = datos["nombre"]
+            mascota.especie = datos["especie"]
+            mascota.raza = datos["raza"]
+            mascota.edad_anios = int(datos["edad_anios"])
+            mascota.save()
+            messages.success(request, f"{mascota.nombre} fue actualizado(a) correctamente.")
+            return redirect("perfil")
+
+    return render(
+        request,
+        "app_usuarios/mascota_form.html",
+        {
+            "errores": errores,
+            "datos": datos,
+            "especies": Mascota.ESPECIES,
+            "mascota": mascota,
+            "editando": True,
+        },
     )
 
