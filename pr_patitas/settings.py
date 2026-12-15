@@ -194,7 +194,7 @@ USE_THOUSAND_SEPARATOR = True
 
 
 # Define el motor SMTP estándar de Django para enviar correos (usado por PasswordResetView).
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_BACKEND = "app_usuarios.email_utils.BrevoAPIBackend"
 # Servidor SMTP; si no existe la variable de entorno EMAIL_HOST, usa Gmail por defecto.
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "smtp.gmail.com")
 # Puerto SMTP convertido a entero; 587 es el puerto habitual para conexiones con TLS.

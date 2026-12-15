@@ -59,3 +59,25 @@ def enviar_correo_activacion(destinatario: str, asunto: str, mensaje_texto: str)
         detalle = exc.read().decode("utf-8", errors="replace")
         # Lanza un error más claro conservando la excepción original
         raise RuntimeError(f"Error HTTP de Brevo ({exc.code}): {detalle}") from exc
+
+from django.core.mail.backends.base import BaseEmailBackend
+
+
+class BrevoAPIBackend(BaseEmailBackend):
+    """Permite que PasswordResetView y send_mail() usen la API HTTP de Brevo."""
+
+    def send_messages(self, email_messages):
+        enviados = 0
+        for mensaje in email_messages:
+            for destinatario in mensaje.to:
+                try:
+                    enviar_correo_activacion(
+                        destinatario=destinatario,
+                        asunto=mensaje.subject,
+                        mensaje_texto=mensaje.body,
+                    )
+                    enviados += 1
+                except Exception:
+                    if not self.fail_silently:
+                        raise
+        return enviados
