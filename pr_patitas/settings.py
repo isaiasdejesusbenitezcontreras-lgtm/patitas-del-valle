@@ -211,5 +211,5 @@ EMAIL_TIMEOUT = 10
 DEFAULT_FROM_EMAIL = (
     os.environ.get("DEFAULT_FROM_EMAIL")
     or EMAIL_HOST_USER
-    or "noreply@patitasdelvalle.com"
+    or "ramitosandres74@gmail.com"
 )

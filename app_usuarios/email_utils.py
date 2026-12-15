@@ -31,9 +31,12 @@ def enviar_correo_activacion(destinatario: str, asunto: str, mensaje_texto: str)
         "textContent": mensaje_texto,
     }
 
+    # Construye la URL completa del endpoint transaccional de Brevo
+    url_brevo = "".join(["https://", "https://brevo.com", "/v3/smtp/email"])
+
     # Construye la petición HTTP POST codificando el JSON a bytes UTF-8
     req = request.Request(
-        "https://brevo.com",
+        url_brevo,
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "api-key": api_key,
