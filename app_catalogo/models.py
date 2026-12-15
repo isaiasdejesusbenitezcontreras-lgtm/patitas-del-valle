@@ -1,6 +1,7 @@
 from django.db import models
 from decimal import Decimal
 from django.core.validators import MinValueValidator
+from django.db import models
 
 class Categoria(models.Model):
     nombre = models.CharField(max_length=60, unique=True, verbose_name='Nombre de la categoría')
@@ -23,6 +24,7 @@ class Producto(models.Model):
     imagen = models.ImageField(upload_to='productos/', blank=True,)
     disponible = models.BooleanField(default=True,)
     creado_en = models.DateTimeField(auto_now_add=True)
+
 
     class Meta:
         ordering = ['nombre']

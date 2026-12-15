@@ -4,47 +4,48 @@
 {% block contenido %}
 <section class="hero-patitas mb-5">
   <div class="hero-copy">
-    <span class="eyebrow"><span></span> ATENCIÓN VETERINARIA INTEGRAL</span>
-    <h1>La salud de su mascota<br><em>en manos confiables.</em></h1>
-    <p>Encuentre consulta médica, vacunación, farmacia veterinaria y seguimiento clínico en un solo lugar. Estamos en Cali para cuidar su bienestar en cada etapa.</p>
-    <div class="d-flex flex-wrap gap-3 mt-4"><a class="btn btn-principal" href="{% url 'lista_productos' %}">Ver farmacia
-        <span>↗</span></a><a class="btn btn-contorno" href="{% url 'lista_servicios' %}">Servicios clínicos</a>
+    <span class="eyebrow"><span></span> TODO PARA SU MEJOR AMIGO</span>
+    <h1>Su mascota merece<br><em>lo mejor de la vida.</em></h1>
+    <p>Encuentre alimento, accesorios y servicios de cuidado en un solo lugar. Estamos en Cali para acompañarlos en cada
+      etapa.</p>
+    <div class="d-flex flex-wrap gap-3 mt-4"><a class="btn btn-principal" href="{% url 'lista_productos' %}">Explorar la
+        tienda <span>↗</span></a><a class="btn btn-contorno" href="{% url 'lista_servicios' %}">Conocer servicios</a>
     </div>
-    <div class="hero-nota mt-4"><span>♥</span> Medicina preventiva y trato respetuoso.</div>
+    <div class="hero-nota mt-4"><span>♥</span> Cuidado cercano, colitas felices.</div>
   </div>
   <div class="hero-visual">
     <div class="hero-foto">
-      <div class="hero-sello">🩺<small>SALUD<br>ANIMAL</small></div>
+      <div class="hero-sello">🐾<small>AMOR<br>ANIMAL</small></div>
     </div>
-    <div class="hero-tag"><strong>Cuidado médico</strong><span>para perros y gatos</span></div>
+    <div class="hero-tag"><strong>Un mundo</strong><span>de bienestar animal</span></div>
   </div>
 </section>
 <section class="seccion-intro mb-4">
-  <div><span class="eyebrow">NUESTRA CLÍNICA</span>
-    <h2>Prevención y tratamiento,<br><em>en un mismo lugar.</em></h2>
+  <div><span class="eyebrow">DESCUBRE PATITAS</span>
+    <h2>Todo lo que necesitan,<br><em>en un mismo lugar.</em></h2>
   </div>
-  <p>Insumos clínicos y atención veterinaria pensados para diagnosticar, tratar y proteger la salud de sus compañeros.</p>
+  <p>Productos y experiencias pensadas para cuidar, consentir y mantener felices a sus compañeros de vida.</p>
 </section>
 <div class="row g-4 mb-5">
   <div class="col-md-6"><a class="bloque-categoria categoria-tienda" href="{% url 'lista_productos' %}"><span
-        class="categoria-icono">💊</span>
-      <div><small>RESPALDO VETERINARIO</small>
-        <h3>Farmacia e insumos</h3>
-        <p>Desparasitantes, antipulgas, suplementos e higiene clínica.</p><span class="categoria-link">Ver productos ↗</span>
+        class="categoria-icono">🦴</span>
+      <div><small>COMPRA CON CONFIANZA</small>
+        <h3>La tienda</h3>
+        <p>Alimento, juguetes y accesorios para cada aventura.</p><span class="categoria-link">Ver productos ↗</span>
       </div>
     </a></div>
   <div class="col-md-6"><a class="bloque-categoria categoria-servicios" href="{% url 'lista_servicios' %}"><span
-        class="categoria-icono">🩺</span>
-      <div><small>ATENCIÓN PROFESIONAL</small>
-        <h3>Servicios veterinarios</h3>
-        <p>Consulta general, vacunación, baños medicados y controles.</p><span class="categoria-link">Agendar cita
+        class="categoria-icono">✂️</span>
+      <div><small>CUIDADO Y BIENESTAR</small>
+        <h3>Nuestros servicios</h3>
+        <p>Peluquería, veterinaria y paseos con atención especial.</p><span class="categoria-link">Agendar servicio
           ↗</span>
       </div>
     </a></div>
 </div>
 <section class="franja-confianza">
-  <div><span>01</span><strong>Criterio clínico</strong><small>Valoración clara y seguimiento para cada paciente.</small></div>
-  <div><span>02</span><strong>Farmacia y consulta</strong><small>Tratamiento y control en el mismo lugar.</small></div>
-  <div><span>03</span><strong>En Cali</strong><small>Atención veterinaria para nuestra comunidad.</small></div>
+  <div><span>01</span><strong>Atención cercana</strong><small>Su mascota es parte de la familia.</small></div>
+  <div><span>02</span><strong>Todo en un lugar</strong><small>Productos y servicios para su cuidado.</small></div>
+  <div><span>03</span><strong>En Cali</strong><small>Un proyecto hecho para nuestra comunidad.</small></div>
 </section>
 {% endblock %}

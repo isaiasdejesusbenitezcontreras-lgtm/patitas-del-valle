@@ -6,8 +6,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173f35">
-  <meta name="description" content="Patitas del Valle: clínica veterinaria, farmacia e insumos y agenda de citas en Cali.">
-  <title>{% block titulo %}Inicio{% endblock %} | Patitas del Valle · Clínica Veterinaria</title>
+  <meta name="description" content="Patitas del Valle: tienda y agenda de servicios para mascotas en Cali.">
+  <title>{% block titulo %}Inicio{% endblock %} | Patitas del Valle · Cali</title>
   <link rel="icon" type="image/png" href="{% static 'img/Logo.png' %}">
   <link id="bs-css" rel="stylesheet">
   <link href="{% static 'css/patitas.css' %}" rel="stylesheet">
@@ -20,8 +20,8 @@
   <nav class="navbar navbar-expand-lg navbar-dark barra-patitas sticky-top">
     <div class="container">
       <a class="navbar-brand marca text-nowrap" href="{% url 'inicio' %}">
-        <img src="{% static 'img/Logo.png' %}" alt="Patitas del Valle Clínica Veterinaria" class="logo-patitas">
-        <span>Patitas <b>del Valle</b><small>CLÍNICA VETERINARIA · CALI</small></span>
+        <img src="{% static 'img/Logo.png' %}" alt="Patitas del Valle" class="logo-patitas">
+        <span>Patitas <b>del Valle</b><small>CALI · COLOMBIA</small></span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu"
         aria-expanded="false" aria-label="Mostrar menú">
@@ -33,7 +33,7 @@
           <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'lista_productos' %}">Tienda</a></li>
           <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'lista_servicios' %}">Servicios</a></li>
           {% if user.is_authenticated %}
-          <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'mis_pedidos' %}">Mis órdenes</a></li>
+          <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'mis_pedidos' %}">Mis pedidos</a></li>
           <li class="nav-item"><a class="nav-link text-nowrap" href="{% url 'mis_citas' %}">Mis citas</a></li>
           {% endif %}
           {# menu-izquierda #}
@@ -85,23 +85,23 @@
       <div class="row g-4 align-items-start">
         <div class="col-lg-5">
           <a class="marca marca-footer" href="{% url 'inicio' %}">
-            <img src="{% static 'img/Logo.png' %}" alt="Patitas del Valle Clínica Veterinaria" class="logo-patitas">
-            <span>Patitas <b>del Valle</b><small>CLÍNICA VETERINARIA · CALI</small></span>
+            <img src="{% static 'img/Logo.png' %}" alt="Patitas del Valle" class="logo-patitas">
+            <span>Patitas <b>del Valle</b><small>CALI · COLOMBIA</small></span>
           </a>
-          <p class="footer-descripcion mt-3">Medicina preventiva, farmacia veterinaria y seguimiento clínico para perros y gatos.</p>
+          <p class="footer-descripcion mt-3">Bienestar, cuidado y felicidad para quienes hacen parte de nuestra familia.</p>
         </div>
         <div class="col-6 col-lg-3">
           <h2 class="footer-titulo">Explora</h2>
-          <a href="{% url 'lista_productos' %}">Farmacia e insumos</a>
-          <a href="{% url 'lista_servicios' %}">Servicios clínicos</a>
+          <a href="{% url 'lista_productos' %}">Tienda</a>
+          <a href="{% url 'lista_servicios' %}">Servicios</a>
         </div>
         <div class="col-6 col-lg-4">
-          <h2 class="footer-titulo">Atención clínica</h2>
+          <h2 class="footer-titulo">Estamos para ayudarte</h2>
           <p>Cali, Valle del Cauca</p>
           <p>Proyecto integrador · Desarrollo web con Django</p>
         </div>
       </div>
-      <div class="footer-final mt-4 pt-3">© {% now "Y" %} Patitas del Valle · Clínica Veterinaria. Todos los derechos reservados.</div>
+      <div class="footer-final mt-4 pt-3">© {% now "Y" %} Patitas del Valle. Todos los derechos reservados.</div>
     </div>
   </footer>
   <script>

@@ -1,15 +1,15 @@
 {% extends 'base.html' %}
 
-{% block titulo %}Carrito de farmacia{% endblock %}
+{% block titulo %}Carrito{% endblock %}
 
 {% block contenido %}
-<h1 class="h3 mb-3">Carrito de farmacia e insumos</h1>
+<h1 class="h3 mb-3">Su carrito de compras</h1>
 
 {% if items %}
 <div class="table-responsive">
   <table class="table align-middle">
     <thead>
-      <tr><th>Insumo o medicamento</th><th>Valor unitario</th><th style="width: 190px;">Cantidad</th><th>Subtotal</th><th></th></tr>
+      <tr><th>Producto</th><th>Precio</th><th style="width: 190px;">Cantidad</th><th>Subtotal</th><th></th></tr>
     </thead>
     <tbody>
       {% for item in items %}
@@ -37,12 +37,12 @@
       <tr><th colspan="3" class="text-end">Total</th><th class="precio">${{ total|floatformat:0 }}</th><th></th></tr>
     </tfoot>
   </table>
-  <p class="text-muted">Unidades seleccionadas: {{ carrito_cantidad }}</p>
+  <p class="text-muted">Unidades en el carrito: {{ carrito_cantidad }}</p>
 </div>
 
 <div class="d-flex gap-2">
-  <a class="btn btn-success" href="{% url 'confirmar_pedido' %}">Confirmar orden</a>
-  <a class="btn btn-outline-secondary" href="{% url 'lista_productos' %}">Volver a farmacia</a>
+  <a class="btn btn-success" href="{% url 'confirmar_pedido' %}">Confirmar pedido</a>
+  <a class="btn btn-outline-secondary" href="{% url 'lista_productos' %}">Seguir comprando</a>
   <form method="post" action="{% url 'vaciar_carrito' %}">
     {% csrf_token %}
     <button class="btn btn-outline-danger" type="submit">Vaciar carrito</button>
@@ -50,7 +50,7 @@
 </div>
 {% else %}
 <div class="alert alert-light border">
-  No hay insumos en tu carrito. <a href="{% url 'lista_productos' %}">Explora la farmacia veterinaria</a>.
+  Su carrito está vacío. <a href="{% url 'lista_productos' %}">Explore nuestros productos</a>.
 </div>
 {% endif %}
 {% endblock %}

@@ -1,12 +1,12 @@
 {% extends 'base.html' %}
 
-{% block titulo %}Acceso denegado{% endblock %}
+{% block titulo %}Página no encontrada{% endblock %}
 
 {% block contenido %}
 <div class="text-center py-5">
-  <p class="display-1">🩺</p>
-  <h1>No tienes permiso para acceder a esta sección</h1>
-  <p class="lead">Esta área de la clínica requiere una cuenta autorizada. Inicia sesión con los permisos correspondientes o regresa al inicio.</p>
-  <a class="btn btn-success" href="{% url 'inicio' %}">Volver al inicio de la clínica</a>
+  <p class="display-1">🐕‍🦺</p>
+  <h1>NO TIENE PERMISO PARA VER ESTA PAGINA</h1>
+  <p class="lead">No encontramos lo que busca. Puede que la dirección esté mal escrita o que el producto ya no exista.</p>
+  <a class="btn btn-success" href="{% url 'inicio' %}">Volver al inicio</a>
 </div>
 {% endblock %}

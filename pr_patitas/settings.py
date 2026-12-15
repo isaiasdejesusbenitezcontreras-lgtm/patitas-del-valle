@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 import os
 from pathlib import Path
 
+from django.contrib.messages import constants as mensajes
 import dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -34,11 +35,24 @@ DEBUG = os.environ.get("DEBUG", "True") == "True"
 if not DEBUG and "SECRET_KEY" not in os.environ:
     raise RuntimeError("Falta la variable de entorno SECRET_KEY en el servidor.")
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "patitas-del-valle-8hdb.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
+CSRF_TRUSTED_ORIGINS = [
+    "https://patitas-del-valle-8hdb.onrender.com",
+]
+
 RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
 if RENDER_EXTERNAL_HOSTNAME:
-    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
-    CSRF_TRUSTED_ORIGINS = [f"https://{RENDER_EXTERNAL_HOSTNAME}"]
+    if RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+    origen_render = f"https://{RENDER_EXTERNAL_HOSTNAME}"
+    if origen_render not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(origen_render)
+
+if not DEBUG or RENDER_EXTERNAL_HOSTNAME:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
@@ -48,17 +62,18 @@ if RENDER_EXTERNAL_HOSTNAME:
 
 INSTALLED_APPS = [
     "jazzmin",
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'app_usuarios',
-    'app_catalogo',
-    'app_pedidos',
-    'app_agenda',
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "app_usuarios",
+    "app_catalogo",
+    "app_pedidos",
+    "app_agenda",
 ]
+
 JAZZMIN_SETTINGS = {
     "site_title": "Patitas del Valle Admin",
     "site_header": "Patitas del Valle",
@@ -69,35 +84,35 @@ JAZZMIN_SETTINGS = {
 }
 
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = 'pr_patitas.urls'
+ROOT_URLCONF = "pr_patitas.urls"
 
 TEMPLATES = [
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR/'templates'],
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
                 "app_pedidos.context_processors.datos_carrito",
             ],
         },
     },
 ]
 
-WSGI_APPLICATION = 'pr_patitas.wsgi.application'
+WSGI_APPLICATION = "pr_patitas.wsgi.application"
 
 
 # Database
@@ -117,16 +132,19 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
+    },
+    {
+        "NAME": "app_usuarios.validators.SinEspaciosValidator",
     },
 ]
 
@@ -134,9 +152,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'es-co'
+LANGUAGE_CODE = "es-co"
 
-TIME_ZONE = 'America/Bogota'
+TIME_ZONE = "America/Bogota"
 
 USE_I18N = True
 
@@ -146,12 +164,12 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = "static/"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 STATICFILES_DIRS = [
     BASE_DIR / "static",
@@ -167,11 +185,31 @@ if not DEBUG:
         "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
     }
 
-from django.contrib.messages import constants as mensajes
-MESSAGE_TAGS = {mensajes.ERROR: 'danger',}
+MESSAGE_TAGS = {mensajes.ERROR: "danger"}
 
 LOGIN_URL = "login"
 SESSION_COOKIE_AGE = 60 * 60 * 24
 
 USE_THOUSAND_SEPARATOR = True
 
+
+# Define el motor SMTP estándar de Django para enviar correos (usado por PasswordResetView).
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+# Servidor SMTP; si no existe la variable de entorno EMAIL_HOST, usa Gmail por defecto.
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "smtp.gmail.com")
+# Puerto SMTP convertido a entero; 587 es el puerto habitual para conexiones con TLS.
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", 587))
+# Activa el cifrado TLS si EMAIL_USE_TLS vale "true", "1" o "yes" (sin importar mayúsculas).
+EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "True").lower() in ("true", "1", "yes")
+# Usuario o correo con el que Django se autentica en el servidor SMTP.
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+# Contraseña o clave de aplicación del servidor SMTP.
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+# Límite de 10 segundos de espera para evitar que la petición web quede colgada si SMTP no responde.
+EMAIL_TIMEOUT = 10
+# Remitente por defecto: toma DEFAULT_FROM_EMAIL; si está vacío, usa EMAIL_HOST_USER o el respaldo.
+DEFAULT_FROM_EMAIL = (
+    os.environ.get("DEFAULT_FROM_EMAIL")
+    or EMAIL_HOST_USER
+    or "noreply@patitasdelvalle.com"
+)

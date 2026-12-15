@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
 
-{% block titulo %}Registro de tutor{% endblock %}
+{% block titulo %}Crear cuenta{% endblock %}
 
 {% block contenido %}
 <div class="row justify-content-center">
   <div class="col-lg-7">
-    <h1 class="h3 mb-3">Registrar cuenta de tutor</h1>
+    <h1 class="h3 mb-3">Crear cuenta de cliente</h1>
     {% include 'incluidos/errores.html' %}
 
     <form method="post">
@@ -13,7 +13,8 @@
       <div class="row g-3">
         <div class="col-md-6">
           <label class="form-label" for="first_name">Nombre</label>
-          <input class="form-control" type="text" id="first_name" name="first_name" value="{{ datos.first_name }}" required>
+          <input class="form-control" type="text" id="first_name" name="first_name" value="{{ datos.first_name }}"
+            required>
         </div>
         <div class="col-md-6">
           <label class="form-label" for="last_name">Apellido</label>
@@ -27,12 +28,13 @@
           <label class="form-label" for="email">Correo electrónico</label>
           <input class="form-control" type="email" id="email" name="email" value="{{ datos.email }}" required>
         </div>
-        <div class="col-md-12">
-          <label class="form-label" for="email">Confirmar correo electrónico</label>
-          <input class="form-control" type="email" id="email2" name="email2" value="{{ datos.email }}" required>
+        <div class="mb-3">
+          <label for="id_email2" class="form-label">Confirmar correo electrónico</label>
+          <input type="email" id="id_email2" name="email2" class="form-control" placeholder="Repite tu correo"
+            value="{{ datos.email2|default:'' }}" required>
         </div>
         <div class="col-md-6">
-          <label class="form-label" for="telefono">Teléfono de contacto (solo números)</label>
+          <label class="form-label" for="telefono">Teléfono (solo números)</label>
           <input class="form-control" type="text" id="telefono" name="telefono" value="{{ datos.telefono }}">
         </div>
         <div class="col-md-6">
@@ -40,7 +42,7 @@
           <input class="form-control" type="text" id="barrio" name="barrio" value="{{ datos.barrio }}">
         </div>
         <div class="col-12">
-          <label class="form-label" for="direccion">Dirección de residencia</label>
+          <label class="form-label" for="direccion">Dirección de entrega</label>
           <input class="form-control" type="text" id="direccion" name="direccion" value="{{ datos.direccion }}">
         </div>
         <div class="col-md-6">
@@ -48,12 +50,12 @@
           <input class="form-control" type="password" id="password" name="password" required>
         </div>
         <div class="col-md-6">
-          <label class="form-label" for="password2">Confirmar contraseña</label>
+          <label class="form-label" for="password2">Repita la contraseña</label>
           <input class="form-control" type="password" id="password2" name="password2" required>
         </div>
       </div>
-      <button class="btn btn-success mt-3" type="submit">Registrarme en la clínica</button>
-      <a class="btn btn-link mt-3" href="{% url 'login' %}">Ya tengo una cuenta</a>
+      <button class="btn btn-success mt-3" type="submit">Crear cuenta</button>
+      <a class="btn btn-link mt-3" href="{% url 'login' %}">Ya tengo cuenta</a>
     </form>
   </div>
 </div>

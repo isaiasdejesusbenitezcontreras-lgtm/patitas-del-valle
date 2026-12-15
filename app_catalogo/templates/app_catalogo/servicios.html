@@ -1,10 +1,10 @@
 {% extends 'base.html' %}
 
-{% block titulo %}Servicios clínicos{% endblock %}
+{% block titulo %}Servicios{% endblock %}
 
 {% block contenido %}
-<h1 class="h3 mb-3">Servicios veterinarios con cita</h1>
-<p class="text-muted">Atención clínica de lunes a sábado, de 8:00 a.m. a 5:00 p.m.</p>
+<h1 class="h3 mb-3">Servicios con cita</h1>
+<p class="text-muted">Atendemos de lunes a sábado, de 8:00 a.m. a 5:00 p.m.</p>
 
 <div class="row g-3">
   {% for servicio in servicios %}
@@ -29,7 +29,7 @@
     </div>
   </div>
   {% empty %}
-  <p class="text-muted">Aún no hay servicios clínicos disponibles.</p>
+  <p class="text-muted">Aún no hay servicios disponibles.</p>
   {% endfor %}
 </div>
 {% endblock %}
