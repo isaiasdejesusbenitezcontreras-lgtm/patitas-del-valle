@@ -60,18 +60,19 @@ def inicializar(request):
         categorias[nombre] = categoria
 
     productos = [
-        ("Concentrado adulto raza mediana 8 kg", "Alimento", 135000, 25, "Alimento completo y balanceado para perros adultos."),
-        ("Concentrado gatito 3 kg", "Alimento", 78000, 18, "Nutrición para el crecimiento de gatos hasta el año."),
-        ("Snacks dentales para perro", "Alimento", 24000, 40, "Ayudan a la limpieza dental mientras mastican."),
-        ("Pelota de caucho resistente", "Juguetes", 15000, 60, "Ideal para juego de buscar y morder."),
-        ("Rascador de cartón para gato", "Juguetes", 32000, 3, "Cuida los muebles y entretiene a su gato."),
-        ("Cuerda para morder", "Juguetes", 12000, 0, "Algodón trenzado para perros pequeños y medianos."),
-        ("Collar ajustable con placa", "Accesorios", 28000, 35, "Collar de nailon con espacio para datos de contacto."),
-        ("Correa retráctil 5 metros", "Accesorios", 54000, 12, "Libertad de movimiento con control en el paseo."),
-        ("Cama acolchada mediana", "Accesorios", 98000, 4, "Cama lavable, suave y antideslizante."),
-        ("Shampoo hipoalergénico 500 ml", "Higiene", 36000, 22, "Para pieles sensibles, uso en perros y gatos."),
-        ("Cepillo desenredante", "Higiene", 21000, 30, "Elimina nudos y pelo muerto sin lastimar."),
-        ("Arena sanitaria 10 kg", "Higiene", 42000, 15, "Alta absorción y control de olores."),
+        ("Desparasitante interno amplio espectro", "Alimento", 22000, 25, "Tableta oral para control de parásitos gastrointestinales en perros."),
+        ("Suplemento vitamínico en pasta 100 g", "Alimento", 46000, 18, "Refuerzo nutricional para gatos en crecimiento o recuperación."),
+        ("Probiótico digestivo veterinario x 10 sobres", "Alimento", 38000, 40, "Apoya la flora intestinal tras diarreas o uso de antibióticos."),
+        ("Antipulgas y antigarrapatas masticable", "Juguetes", 52000, 60, "Protección oral mensual contra pulgas y garrapatas."),
+        ("Pipeta antiparasitaria tópica para gato", "Juguetes", 34000, 3, "Aplicación en el lomo para control de parásitos externos."),
+        ("Spray repelente dermatológico 250 ml", "Juguetes", 29000, 0, "Fórmula veterinaria para prevenir picaduras de insectos."),
+        ("Collar isabelino ajustable talla M", "Accesorios", 24000, 35, "Evita el lamido de heridas y suturas después de cirugía."),
+        ("Termómetro digital veterinario flexible", "Accesorios", 36000, 12, "Lectura rápida de temperatura rectal para perros y gatos."),
+        ("Botiquín básico de primeros auxilios", "Accesorios", 89000, 4, "Incluye gasas estériles, vendas cohesivas y suero fisiológico."),
+        ("Shampoo medicado con clorhexidina 250 ml", "Higiene", 44000, 22, "Apoyo dermatológico para infecciones bacterianas o por hongos."),
+        ("Limpiador ótico veterinario 120 ml", "Higiene", 32000, 30, "Solución suave para disolver cerumen y prevenir otitis."),
+        ("Solución antiséptica para heridas 120 ml", "Higiene", 26000, 15, "Limpieza indolora de raspones y curaciones posoperatorias."),
+
     ]
     for nombre, categoria, precio, stock, descripcion in productos:
         Producto.objects.get_or_create(
@@ -85,11 +86,11 @@ def inicializar(request):
         )
 
     servicios = [
-        ("Baño y corte canino", "PELUQUERIA", 65000, 90, "Baño, secado, corte de pelo y de uñas."),
-        ("Baño higiénico para gatos", "PELUQUERIA", 55000, 60, "Baño suave y secado con manejo tranquilo."),
-        ("Consulta veterinaria general", "VETERINARIA", 70000, 30, "Revisión completa y orientación al propietario."),
-        ("Vacunación y desparasitación", "VETERINARIA", 60000, 30, "Aplicación según el esquema recomendado por el médico."),
-        ("Paseo de una hora", "PASEO", 25000, 60, "Paseo supervisado por zonas verdes cercanas."),
+        ("Baño medicado dermatológico canino", "PELUQUERIA", 75000, 90, "Baño terapéutico con shampoo recetado, secado suave y corte de uñas."),
+        ("Limpieza ótica y corte de uñas felino", "PELUQUERIA", 45000, 60, "Higiene de oídos, despeje sanitario y recorte de uñas bajo manejo tranquilo."),
+        ("Consulta veterinaria general", "VETERINARIA", 70000, 30, "Examen físico completo, diagnóstico inicial y plan de tratamiento."),
+        ("Vacunación y desparasitación", "VETERINARIA", 60000, 30, "Aplicación según el esquema sanitario recomendado por el médico."),
+        ("Control posoperatorio y curación", "PASEO", 40000, 60, "Revisión de suturas, limpieza de herida y seguimiento de recuperación."),
     ]
     for nombre, tipo, precio, duracion, descripcion in servicios:
         Servicio.objects.get_or_create(

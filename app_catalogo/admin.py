@@ -1,17 +1,7 @@
-from decimal import Decimal
-from django import forms
 from django.contrib import admin
 from django.utils.html import format_html
 
 from .models import Categoria, Producto, Servicio
-
-
-class PrecioPositivoForm(forms.ModelForm):
-    def clean_precio(self):
-        precio = self.cleaned_data.get("precio")
-        if precio is not None and precio < Decimal("0.00"):
-            raise forms.ValidationError("El precio no puede ser negativo.")
-        return precio
 
 
 class CategoriaAdmin(admin.ModelAdmin):
@@ -20,12 +10,12 @@ class CategoriaAdmin(admin.ModelAdmin):
 
 
 class ProductoAdmin(admin.ModelAdmin):
-    form = PrecioPositivoForm
     list_display = ("nombre", "categoria", "precio", "stock", "alerta_stock", "disponible")
     list_filter = ("categoria", "disponible")
     search_fields = ("nombre", "categoria__nombre")
     list_editable = ("precio", "stock", "disponible")
     ordering = ("stock",)
+    
 
     @admin.display(description="Estado del inventario", ordering="stock")
     def alerta_stock(self, obj):
@@ -37,7 +27,6 @@ class ProductoAdmin(admin.ModelAdmin):
 
 
 class ServicioAdmin(admin.ModelAdmin):
-    form = PrecioPositivoForm
     list_display = ("nombre", "tipo", "precio", "duracion_minutos", "activo")
     list_filter = ("tipo", "activo")
     search_fields = ("nombre",)

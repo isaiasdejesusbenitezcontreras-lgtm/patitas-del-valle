@@ -812,3 +812,19 @@ a:hover { color: #C6FF00; }
   object-fit: contain;
   border-radius: 10px;
 }
+
+.list-group-item:has(.btn-editar) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-editar {
+    margin-left: auto;
+    padding: 6px 12px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    text-decoration: none;
+    white-space: nowrap;
+}

@@ -20,8 +20,7 @@ urlpatterns = [
     path('pedidos/', include('app_pedidos.urls')),
     path('usuarios/', include('app_usuarios.urls')),
     path('perfil/', views.perfil, name='perfil'),
-    path('tienda/', include('app_pedidos.urls')),
-    
+     path('tienda/', include('app_pedidos.urls')),
 ]
 
 
