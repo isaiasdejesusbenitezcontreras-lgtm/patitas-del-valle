@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
 
-{% block titulo %}Pedido #{{ pedido.id }}{% endblock %}
+{% block titulo %}Orden #{{ pedido.id }}{% endblock %}
 
 {% block contenido %}
-<h1 class="h3 mb-3">Pedido #{{ pedido.id }}</h1>
+<h1 class="h3 mb-3">Orden de farmacia #{{ pedido.id }}</h1>
 
 <div class="row g-4">
   <div class="col-md-5">
@@ -11,15 +11,15 @@
       <div class="card-body">
         <p class="mb-1"><strong>Fecha:</strong> {{ pedido.creado_en|date:"d/m/Y H:i" }}</p>
         <p class="mb-1"><strong>Estado:</strong> {{ pedido.get_estado_display }}</p>
-        <p class="mb-1"><strong>Pago:</strong> {{ pedido.get_metodo_pago_display }}</p>
-        <p class="mb-1"><strong>Entrega en:</strong> {{ pedido.direccion_entrega }}</p>
-        {% if pedido.notas %}<p class="mb-0"><strong>Notas:</strong> {{ pedido.notas }}</p>{% endif %}
+        <p class="mb-1"><strong>Método de pago:</strong> {{ pedido.get_metodo_pago_display }}</p>
+        <p class="mb-1"><strong>Dirección de entrega:</strong> {{ pedido.direccion_entrega }}</p>
+        {% if pedido.notas %}<p class="mb-0"><strong>Indicaciones:</strong> {{ pedido.notas }}</p>{% endif %}
       </div>
     </div>
   </div>
   <div class="col-md-7">
     <table class="table">
-      <thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th></tr></thead>
+      <thead><tr><th>Insumo o medicamento</th><th>Cant.</th><th>Valor unitario</th><th>Subtotal</th></tr></thead>
       <tbody>
         {% for detalle in pedido.detalles.all %}
         <tr>
@@ -34,5 +34,5 @@
     </table>
   </div>
 </div>
-<a href="{% url 'mis_pedidos' %}">← Volver a mis pedidos</a>
+<a href="{% url 'mis_pedidos' %}">← Volver a mis órdenes</a>
 {% endblock %}

@@ -1,17 +1,17 @@
 {% extends 'base.html' %}
 
-{% block titulo %}Nueva mascota{% endblock %}
+{% block titulo %}{% if editando %}Editar paciente{% else %}Nuevo paciente{% endif %}{% endblock %}
 
 {% block contenido %}
 <div class="row justify-content-center">
   <div class="col-md-6">
-    <h1 class="h3 mb-3">Registrar una mascota</h1>
+    <h1 class="h3 mb-3">{% if editando %}Actualizar ficha del paciente{% else %}Registrar paciente en la clínica{% endif %}</h1>
     {% include 'incluidos/errores.html' %}
 
     <form method="post">
       {% csrf_token %}
       <div class="mb-3">
-        <label class="form-label" for="nombre">Nombre</label>
+        <label class="form-label" for="nombre">Nombre del paciente</label>
         <input class="form-control" type="text" id="nombre" name="nombre" value="{{ datos.nombre }}" required>
       </div>
       <div class="mb-3">
@@ -27,12 +27,12 @@
         <input class="form-control" type="text" id="raza" name="raza" value="{{ datos.raza }}">
       </div>
       <div class="mb-3">
-        <label class="form-label" for="edad_anios">Edad en años</label>
+        <label class="form-label" for="edad_anios">Edad aproximada (años)</label>
         <input class="form-control" type="number" min="0" max="40" id="edad_anios" name="edad_anios"
                value="{{ datos.edad_anios|default:'1' }}" required>
       </div>
-      <button class="btn btn-success" type="submit">Guardar mascota</button>
-      <a class="btn btn-link" href="{% url 'perfil' %}">Cancelar</a>
+      <button class="btn btn-success" type="submit">{% if editando %}Guardar cambios{% else %}Guardar ficha{% endif %}</button>
+      <a class="btn btn-link" href="{% url 'perfil' %}">Volver al perfil</a>
     </form>
   </div>
 </div>

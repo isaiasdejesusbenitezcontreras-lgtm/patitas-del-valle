@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block titulo %}Agendar cita{% endblock %}
+{% block titulo %}Agendar cita clínica{% endblock %}
 
 {% block contenido %}
 <div class="row justify-content-center">
@@ -13,9 +13,9 @@
     <form method="post">
       {% csrf_token %}
       <div class="mb-3">
-        <label class="form-label" for="mascota">Mascota</label>
+        <label class="form-label" for="mascota">Paciente</label>
         <select class="form-select" id="mascota" name="mascota" required>
-          <option value="">-- Seleccione --</option>
+          <option value="">-- Seleccione un paciente --</option>
           {% for mascota in mascotas %}
           <option value="{{ mascota.id }}" {% if datos.mascota == mascota.id|stringformat:"s" %}selected{% endif %}>
             {{ mascota.nombre }}
@@ -24,18 +24,18 @@
         </select>
       </div>
       <div class="mb-3">
-        <label class="form-label" for="fecha_hora">Fecha y hora</label>
+        <label class="form-label" for="fecha_hora">Fecha y hora de atención</label>
         <input class="form-control" type="datetime-local" id="fecha_hora" name="fecha_hora" step="1800"
           value="{{ datos.fecha_hora }}" required>
-        <div class="form-text">Lunes a sábado, de 8:00 a.m. a 5:00 p.m., en punto o y media.</div>
+        <div class="form-text">Atención clínica de lunes a sábado, de 8:00 a.m. a 5:00 p.m., en punto o y media.</div>
       </div>
       <div class="mb-3">
-        <label class="form-label" for="observaciones">Observaciones (opcional)</label>
+        <label class="form-label" for="observaciones">Motivo de consulta u observaciones (opcional)</label>
         <input class="form-control" type="text" id="observaciones" name="observaciones"
           value="{{ datos.observaciones }}">
       </div>
-      <button class="btn btn-success" type="submit">Solicitar cita</button>
-      <a class="btn btn-link" href="{% url 'lista_servicios' %}">Cancelar</a>
+      <button class="btn btn-success" type="submit">Solicitar cita clínica</button>
+      <a class="btn btn-link" href="{% url 'lista_servicios' %}">Volver a servicios clínicos</a>
     </form>
   </div>
 </div>

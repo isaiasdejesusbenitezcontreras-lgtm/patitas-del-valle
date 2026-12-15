@@ -1,17 +1,17 @@
 {% extends 'base.html' %}
 
-{% block titulo %}Mis citas{% endblock %}
+{% block titulo %}Mis citas clínicas{% endblock %}
 
 {% block contenido %}
-<h1 class="h3 mb-3">Mis citas</h1>
+<h1 class="h3 mb-3">Mis citas clínicas</h1>
 
 {% if citas %}
 <div class="table-responsive">
   <table class="table align-middle">
     <thead>
       <tr>
-        <th>Servicio</th>
-        <th>Mascota</th>
+        <th>Servicio clínico</th>
+        <th>Paciente</th>
         <th>Fecha y hora</th>
         <th>Estado</th>
         <th></th>
@@ -28,7 +28,7 @@
           {% if cita.estado == "SOLICITADA" or cita.estado == "CONFIRMADA" %}
           <form method="post" action="{% url 'cancelar_cita' cita.id %}">
             {% csrf_token %}
-            <button class="btn btn-sm btn-outline-danger" type="submit">Cancelar</button>
+            <button class="btn btn-sm btn-outline-danger" type="submit">Cancelar cita</button>
           </form>
           {% endif %}
         </td>
@@ -38,7 +38,7 @@
   </table>
 </div>
 {% else %}
-<div class="alert alert-light border">Aún no tiene citas. <a href="{% url 'lista_servicios' %}">Agende un servicio</a>.
+<div class="alert alert-light border">Aún no tienes citas registradas. <a href="{% url 'lista_servicios' %}">Agenda un servicio clínico</a>.
 </div>
 {% endif %}
 {% endblock %}

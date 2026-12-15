@@ -1,16 +1,16 @@
 {% extends 'base.html' %}
 
-{% block titulo %}Mis pedidos{% endblock %}
+{% block titulo %}Mis órdenes{% endblock %}
 
 {% block contenido %}
-<h1 class="h3 mb-3">Mis pedidos</h1>
+<h1 class="h3 mb-3">Mis órdenes de farmacia</h1>
 
 {% if pedidos %}
 <div class="table-responsive">
   <table class="table table-hover align-middle">
     <thead>
       <tr>
-        <th>N.º</th>
+        <th>N.º de orden</th>
         <th>Fecha</th>
         <th>Estado</th>
         <th>Total</th>
@@ -32,13 +32,13 @@
           {% endif %}
         </td>
         <td>${{ pedido.total|floatformat:0 }}</td>
-        <td><a class="btn btn-sm btn-outline-success" href="{% url 'detalle_pedido' pedido.id %}">Ver detalle</a></td>
+        <td><a class="btn btn-sm btn-outline-success" href="{% url 'detalle_pedido' pedido.id %}">Ver orden</a></td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
 </div>
 {% else %}
-<div class="alert alert-light border">Aún no tiene pedidos. <a href="{% url 'lista_productos' %}">Comience a comprar</a>.</div>
+<div class="alert alert-light border">Aún no tienes órdenes registradas. <a href="{% url 'lista_productos' %}">Explora la farmacia veterinaria</a>.</div>
 {% endif %}
 {% endblock %}

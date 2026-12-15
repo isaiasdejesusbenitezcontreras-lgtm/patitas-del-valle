@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
 
-{% block titulo %}Mi perfil{% endblock %}
+{% block titulo %}Perfil del tutor{% endblock %}
 
 {% block contenido %}
-<h1 class="h3 mb-3">Mi perfil</h1>
+<h1 class="h3 mb-3">Perfil del tutor</h1>
 
 <div class="row g-4">
   <div class="col-md-5">
@@ -11,8 +11,8 @@
       <div class="card-body">
         <h5 class="card-title">{{ user.get_full_name|default:user.username }}</h5>
         <p class="mb-1"><strong>Usuario:</strong> {{ user.username }}</p>
-        <p class="mb-1"><strong>Correo:</strong> {{ user.email }}</p>
-        <p class="mb-1"><strong>Teléfono:</strong> {{ perfil.telefono|default:"No registrado" }}</p>
+        <p class="mb-1"><strong>Correo electrónico:</strong> {{ user.email }}</p>
+        <p class="mb-1"><strong>Teléfono de contacto:</strong> {{ perfil.telefono|default:"No registrado" }}</p>
         <p class="mb-1"><strong>Dirección:</strong> {{ perfil.direccion|default:"No registrada" }}</p>
         <p class="mb-0"><strong>Barrio:</strong> {{ perfil.barrio|default:"No registrado" }}</p>
       </div>
@@ -21,8 +21,8 @@
 
   <div class="col-md-7">
     <div class="d-flex justify-content-between align-items-center mb-2">
-      <h2 class="h5 mb-0">Mis mascotas</h2>
-      <a class="btn btn-sm btn-success" href="{% url 'nueva_mascota' %}">Agregar mascota</a>
+      <h2 class="h5 mb-0">Pacientes registrados</h2>
+      <a class="btn btn-sm btn-success" href="{% url 'nueva_mascota' %}">Registrar paciente</a>
     </div>
     <ul class="list-group">
       {% for mascota in mascotas %}
@@ -31,10 +31,10 @@
         <strong>{{ mascota.nombre }}</strong> · {{ mascota.get_especie_display }}
         {% if mascota.raza %}({{ mascota.raza }}){% endif %} · {{ mascota.edad_anios }} año(s)
         </span>
-        <a class="btn-editar" href="{% url 'editar_mascota' mascota.id %}">Editar</a>
+        <a class="btn-editar" href="{% url 'editar_mascota' mascota.id %}">Editar ficha</a>
       </li>
       {% empty %}
-      <li class="list-group-item text-muted">Aún no ha registrado mascotas.</li>
+      <li class="list-group-item text-muted">Aún no has registrado pacientes en la clínica.</li>
       {% endfor %}
     </ul>
   </div>
